@@ -1,1 +1,53 @@
-# smooshpit
+# Smoosh Pit
+
+Mobile-first physics merge game with a full free-to-play economy. Drop jelly monsters into a beast's mouth; two of the same size smoosh into a bigger one. 60 tuned levels, then they repeat with new drops, plus an endless mode.
+
+![Smoosh Pit](preview.jpg)
+
+Static files, no build step. Run with `npm start` and open http://localhost:3011.
+
+**Payments and ads are test stand-ins.** No money moves until `src/money.js` is connected to real providers.
+
+## Where the money comes from
+
+| Moment | Offer |
+| --- | --- |
+| Out of drops, or too full | +5 drops for 900 coins, or +3 once for a video |
+| Out of lives (5, one back every 25 min) | Refill for 900 coins, or a video |
+| Stuck mid-level | Pop, Grow, Shake boosters (two free of each) |
+| After a win | Video to double the coins |
+| Every third win from level 10 | Ad break, removed by No ad breaks or the starter pack |
+| Level 6 | Starter pack, once per player, 48 hours |
+| Monthly | Season pass, 20 steps |
+| Every win from level 8 | Piggy bank fills, paid to open |
+| Any time | Coin packs, skins |
+
+Pulling players back: daily gift, win streak bonus drops, season steps, lives timer.
+
+## Left out on purpose
+
+Countdowns that restart, invented discounts or buyers, rigged drops, paid loot boxes, renewing subscriptions, hidden prices or hidden "no" buttons. `npm test` fails if a value claim in the shop stops being true.
+
+## Before going live
+
+- Payment provider plus a server that confirms payments and stores balances. Saves are in the browser now, so anyone can edit their coins.
+- Rewarded and interstitial ads from an ad network, with a consent screen where the law asks for one.
+- Terms, privacy policy, refund and withdrawal handling, VAT, and an age check: rules on selling to children are strict.
+- Set `LIVE = true` in `src/money.js`. This hides the test tools and the test notices.
+
+## Publishing
+
+Goes to https://flwe.nl/smooshpit/. Copy `index.html`, `style.css`, `preview.jpg` and `src/` to `Fweynschenk.github.io/astro/public/smooshpit/`, run `npm run build` in `astro/`, then commit and push `astro/public/smooshpit` and `docs/smooshpit`.
+
+## Files
+
+- `src/data.js` every price, reward and timer
+- `src/money.js` payments, ads, analytics events (pushed to `dataLayer`)
+- `src/levels.js` level rules and target win rates, `src/budget.js` drops per level (generated)
+- `src/sim.js` physics, `src/run.js` one attempt at a level, and the bot
+- `src/draw.js` renderer, `src/audio.js` sound, `src/ui.js` dialogs and icons, `src/shop.js` shop and offers, `src/save.js` save and clocks, `src/main.js` game flow
+
+## Tools
+
+- `npm run tune` plays each level 200 times with a bot and sets the drop limits (about a minute)
+- `npm test` syntax, physics, draw odds, shop claims
