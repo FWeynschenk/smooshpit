@@ -4,7 +4,8 @@ import { readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import * as D from '../src/data.js';
 import budget from '../src/budget.js';
-import { level, COUNT } from '../src/levels.js';
+import { level, worldOf, COUNT } from '../src/levels.js';
+import { WORLDS, SIZE } from '../src/worlds.js';
 import { Run, play } from '../src/run.js';
 import { W, H, R, TOP } from '../src/sim.js';
 
@@ -19,6 +20,12 @@ assert(D.STARTER.coins * D.RATE > D.STARTER.price, 'the starter pack must beat i
 for (const k of [D.CONTINUE, D.LIVES]) assert((k.coins ?? k.refill) <= D.PACKS[0].coins, 'the smallest pack must cover a continue and a refill');
 assert(Math.max(...D.SKINS.map(s => s.coins)) <= D.PACKS.at(-1).coins);
 assert.equal(D.SEASON.length, 20);
+
+// Every world has its own feel, and levels past 60 keep cycling through worlds
+assert.equal(COUNT, WORLDS.length * SIZE);
+assert.equal(new Set(WORLDS.map(w => JSON.stringify([w.phys, w.mushrooms]))).size, WORLDS.length);
+for (let n = 1; n < 300; n++) assert(WORLDS[worldOf(n)] && level(n).drops < 99, `level ${n}`);
+for (const n of [5, 10]) for (const k of Object.keys(D.MILES(n))) assert(k === 'coins' || k in D.TOOLS);
 
 // Draws follow the stated odds, whatever is on the board
 const run = new Run(level(20), 5), seen = [0, 0, 0, 0, 0];

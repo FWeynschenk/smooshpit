@@ -1,6 +1,15 @@
 # Smoosh Pit
 
-Mobile-first physics merge game with a full free-to-play economy. Drop jelly monsters into a beast's mouth; two of the same size smoosh into a bigger one. 60 tuned levels, then they repeat with new drops, plus an endless mode.
+Mobile-first physics merge game with a full free-to-play economy. Drop jelly monsters into a beast's mouth; two of the same size smoosh into a bigger one. 60 tuned levels on a winding map through six worlds, then they repeat with new drops, plus an endless mode.
+
+| World | Levels | In the pit |
+| --- | --- | --- |
+| Sunny Dunes | 1-10 | Normal |
+| Mossy Wood | 11-20 | Bouncy mushrooms |
+| Soggy Reef | 21-30 | Underwater: slow and drifting |
+| Frosty Peaks | 31-40 | Slippery |
+| Popcorn Volcano | 41-50 | Every merge blasts its neighbours |
+| Cheese Moon | 51-60 | Low gravity |
 
 ![Smoosh Pit](preview.jpg)
 
@@ -22,7 +31,7 @@ Static files, no build step. Run with `npm start` and open http://localhost:3011
 | Every win from level 8 | Piggy bank fills, paid to open |
 | Any time | Coin packs, skins |
 
-Pulling players back: daily gift, win streak bonus drops, season steps, lives timer.
+Pulling players back: the map (a gift halfway through each world, treasure at each beast, three stars per level to go back for), daily gift, win streak bonus drops, season steps, lives timer.
 
 ## Left out on purpose
 
@@ -43,6 +52,7 @@ Goes to https://flwe.nl/smooshpit/. Copy `index.html`, `style.css`, `preview.jpg
 
 - `src/data.js` every price, reward and timer
 - `src/money.js` payments, ads, analytics events (pushed to `dataLayer`)
+- `src/worlds.js` the six worlds and their physics, `src/scenery.js` how they look, `src/map.js` the map
 - `src/levels.js` level rules and target win rates, `src/budget.js` drops per level (generated)
 - `src/sim.js` physics, `src/run.js` one attempt at a level, and the bot
 - `src/draw.js` renderer, `src/audio.js` sound, `src/ui.js` dialogs and icons, `src/shop.js` shop and offers, `src/save.js` save and clocks, `src/main.js` game flow
