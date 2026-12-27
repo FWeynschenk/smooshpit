@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import * as D from '../src/data.js';
 import budget from '../src/budget.js';
 import { level, worldOf, COUNT } from '../src/levels.js';
@@ -10,7 +11,7 @@ import { Run, play } from '../src/run.js';
 import { W, H, R, TOP, WILD, BOMB } from '../src/sim.js';
 
 const src = new URL('../src/', import.meta.url);
-for (const f of readdirSync(src)) execFileSync(process.execPath, ['--check', new URL(f, src).pathname]);
+for (const f of readdirSync(src)) execFileSync(process.execPath, ['--check', fileURLToPath(new URL(f, src))]);
 
 // Shop claims
 const per = p => p.coins / p.price;
