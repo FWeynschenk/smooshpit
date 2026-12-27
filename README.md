@@ -1,6 +1,6 @@
 # Smoosh Pit
 
-Mobile-first physics merge game with a full free-to-play economy. Drop jelly monsters into a beast's mouth; two of the same size smoosh into a bigger one. 60 tuned levels on a winding map through six worlds, then they repeat with new drops, plus an endless mode.
+Mobile-first physics merge game with a full free-to-play economy. Drop jelly monsters into a beast's mouth; two of the same size smoosh into a bigger one. 100 tuned levels on a winding map through ten worlds, then 41-100 repeat with new drops, plus an endless mode.
 
 | World | Levels | In the pit |
 | --- | --- | --- |
@@ -10,6 +10,23 @@ Mobile-first physics merge game with a full free-to-play economy. Drop jelly mon
 | Frosty Peaks | 31-40 | Slippery |
 | Popcorn Volcano | 41-50 | Every merge blasts its neighbours |
 | Cheese Moon | 51-60 | Low gravity |
+| Salty Galleon | 61-70 | The ship rolls from side to side |
+| Ticking Works | 71-80 | Turning paddles |
+| Spooky Manor | 81-90 | Portals |
+| Windy Fair | 91-100 | Gusts of wind |
+
+| Level type | Goal |
+| --- | --- |
+| Smoosh up | Make certain jellies |
+| Star power | The same, with stars that smoosh with anything |
+| Point hunt | Reach a score with combos |
+| Rescue | Open shells by smooshing next to them |
+| Rock breaker | Smash rocks the same way, or with bombs |
+| Egg run | Clear a way down for the eggs |
+| Rush | Unlimited drops against the clock |
+| Big mix | Big jellies, with stars and bombs |
+| Double job | Two goals at once, every fifth level |
+| Pest fight | Beat the world's pest, every tenth level |
 
 ![Smoosh Pit](preview.jpg)
 
@@ -52,12 +69,12 @@ Goes to https://flwe.nl/smooshpit/. Copy `index.html`, `style.css`, `preview.jpg
 
 - `src/data.js` every price, reward and timer
 - `src/money.js` payments, ads, analytics events (pushed to `dataLayer`)
-- `src/worlds.js` the six worlds and their physics, `src/scenery.js` how they look, `src/map.js` the map
+- `src/worlds.js` the ten worlds and their physics, `src/scenery.js` how they look, `src/map.js` the map
 - `src/levels.js` level rules and target win rates, `src/budget.js` drops per level (generated)
 - `src/sim.js` physics, `src/run.js` one attempt at a level, and the bot
 - `src/draw.js` renderer, `src/audio.js` sound, `src/ui.js` dialogs and icons, `src/shop.js` shop and offers, `src/save.js` save and clocks, `src/main.js` game flow
 
 ## Tools
 
-- `npm run tune` plays each level 200 times with a bot and sets the drop limits (about a minute)
+- `npm run tune 100` plays each level 100 times with a bot and sets the limits (about two minutes). `npm run tune 100 rush,80` redoes only those level types or numbers. Run it after changing physics or levels.
 - `npm test` syntax, physics, draw odds, shop claims

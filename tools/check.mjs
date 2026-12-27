@@ -7,7 +7,7 @@ import budget from '../src/budget.js';
 import { level, worldOf, COUNT } from '../src/levels.js';
 import { WORLDS, SIZE } from '../src/worlds.js';
 import { Run, play } from '../src/run.js';
-import { W, H, R, TOP } from '../src/sim.js';
+import { W, H, R, TOP, WILD, BOMB } from '../src/sim.js';
 
 const src = new URL('../src/', import.meta.url);
 for (const f of readdirSync(src)) execFileSync(process.execPath, ['--check', new URL(f, src).pathname]);
@@ -23,19 +23,22 @@ assert.equal(D.SEASON.length, 20);
 
 // Every world has its own feel, and levels past 60 keep cycling through worlds
 assert.equal(COUNT, WORLDS.length * SIZE);
-assert.equal(new Set(WORLDS.map(w => JSON.stringify([w.phys, w.mushrooms]))).size, WORLDS.length);
-for (let n = 1; n < 300; n++) assert(WORLDS[worldOf(n)] && level(n).drops < 99, `level ${n}`);
+assert.equal(new Set(WORLDS.map(w => JSON.stringify({ ...w, name: 0, beast: 0, pest: 0, note: 0 }))).size, WORLDS.length);
+for (let n = 1; n < 300; n++) assert(WORLDS[worldOf(n)] && ((level(n).time || level(n).drops) < 99), `level ${n}`);
 for (const n of [5, 10]) for (const k of Object.keys(D.MILES(n))) assert(k === 'coins' || k in D.TOOLS);
 
 // Draws follow the stated odds, whatever is on the board
-const run = new Run(level(20), 5), seen = [0, 0, 0, 0, 0];
+const run = new Run({ ...level(11), spawn: 5 }, 5), seen = [0, 0, 0, 0, 0];
 for (let i = 0; i < 60000; i++) seen[run.pick()]++;
+const odd = new Run({ ...level(11), wild: 0.1, bomb: 0.05 }, 6), got = { [WILD]: 0, [BOMB]: 0 };
+for (let i = 0; i < 60000; i++) got[odd.pick()]++;
+assert(Math.abs(got[WILD] / 60000 - 0.1) < 0.01 && Math.abs(got[BOMB] / 60000 - 0.05) < 0.01, 'odds of stars and bombs');
 [5, 4, 3, 2, 1].forEach((o, i) => assert(Math.abs(seen[i] / 60000 - o / 15) < 0.01, `odds of size ${i}`));
 
 // Physics: nothing escapes, nothing is lost, the pit settles
 assert.equal(budget.length, COUNT);
-for (const n of [1, 10, 23, 26, 31, 44, 60, 75]) {
-  const r = play(level(n), n, level(n).drops);
+for (const n of [1, 7, 10, 23, 26, 31, 44, 60, 65, 71, 72, 75, 81, 86, 90, 97, 100, 130]) {
+  const r = play(level(n), n);
   for (const b of r.sim.bodies) {
     assert(Number.isFinite(b.x + b.y) && b.t <= TOP);
     assert(b.x > b.R * 0.5 && b.x < W - b.R * 0.5 && b.y < H, `level ${n}: jelly outside the pit`);
