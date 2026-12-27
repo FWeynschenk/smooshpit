@@ -63,7 +63,7 @@ Countdowns that restart, invented discounts or buyers, rigged drops, paid loot b
 
 ## Publishing
 
-Goes to https://flwe.nl/smooshpit/. Copy `index.html`, `style.css`, `preview.jpg` and `src/` to `Fweynschenk.github.io/astro/public/smooshpit/`, run `npm run build` in `astro/`, then commit and push `astro/public/smooshpit` and `docs/smooshpit`.
+Live at https://flwe.nl/smooshpit/. Every push to `main` publishes it (`.github/workflows/publish.yml`), without `tools/`, `README.md` and `package.json`.
 
 ## Files
 
